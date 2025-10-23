@@ -106,8 +106,3 @@ class Dfs1(_Dfs123):
                 eumUnit.eumUmeter, self._nx, self._x0, self._dx
             )
         )
-
-    @property
-    def dx(self):
-        """Step size in x direction"""
-        return self._dx
