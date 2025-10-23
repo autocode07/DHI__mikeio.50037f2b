@@ -22,7 +22,7 @@ from .eum import TimeStepUnit, EUMType, EUMUnit, ItemInfo
 from .base import TimeSeries
 
 
-class Dfs0(TimeSeries):
+class Dfs0():
     def __init__(self, filename=None):
         """Create a Dfs0 object for reading, writing
 
