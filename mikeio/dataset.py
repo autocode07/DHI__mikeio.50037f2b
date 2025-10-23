@@ -597,11 +597,6 @@ class Dataset(TimeSeries):
                 "Only data with a single dimension can be converted to a dataframe. Hint: use `isel` to create a subset."
             )
 
-        if unit_in_name:
-            names = [f"{item.name} ({item.unit.name})" for item in self.items]
-        else:
-            names = [item.name for item in self.items]
-
         data = np.asarray(self.data).T
         df = pd.DataFrame(data, columns=names)
 
