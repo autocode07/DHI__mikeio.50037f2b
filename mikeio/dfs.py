@@ -331,12 +331,6 @@ class _Dfs123(TimeSeries):
                 item.data_value_type,
             )
 
-        try:
-            self._builder.CreateFile(filename)
-        except IOError:
-            # TODO does this make sense?
-            print("cannot create dfs file: ", filename)
-
         return self._builder.GetFile()
 
     def _open(self):
