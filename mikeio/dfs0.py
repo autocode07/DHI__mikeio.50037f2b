@@ -351,25 +351,6 @@ class Dfs0(TimeSeries):
 
         dfs.Close()
 
-    def to_dataframe(self, unit_in_name=False, round_time="ms"):
-        """
-        Read data from the dfs0 file and return a Pandas DataFrame.
-
-        Parameters
-        ----------
-        unit_in_name: bool, optional
-            include unit in column name, default False
-        round_time: string, bool, optional
-            round time to avoid problem with floating point inaccurcy, set to False to avoid rounding
-        Returns
-        -------
-        pd.DataFrame
-        """
-        ds = self.read()
-        df = ds.to_dataframe(unit_in_name=unit_in_name, round_time=round_time)
-
-        return df
-
     @staticmethod
     def from_dataframe(df, filename, itemtype=None, unit=None, items=None):
         """
@@ -424,11 +405,6 @@ class Dfs0(TimeSeries):
             self._end_time = self.start_time + timedelta(seconds=timespan)
 
         return self._end_time
-
-    @property
-    def n_timesteps(self):
-        """Number of time steps"""
-        return self._n_timesteps
 
 
 def series_to_dfs0(
